@@ -1,0 +1,21 @@
+# Raw PhysioNet dataset (~129 MB; downloaded by ml/train_ecg.py if retraining)
+data/
+
+# Build & IDE artifacts
+bin/
+obj/
+*.o
+*.exe
+*.depend
+*.layout
+
+# Runtime IPC files
+runtime/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Word temporary lock files
+~$*

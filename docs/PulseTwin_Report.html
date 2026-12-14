@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PulseTwin - Mini-Project Report (DSATM CSE 2025-26)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 16mm 16mm 16mm;
+    @bottom-left { content: "[CSE, DSATM]"; font-family: "Times New Roman", serif; font-size: 9pt; color: #333; }
+    @bottom-center { content: "2025-26"; font-family: "Times New Roman", serif; font-size: 9pt; color: #333; }
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font-family: "Times New Roman", serif; font-size: 9pt; color: #333; }
+  }
+  @page :first {
+    @bottom-left { content: none; }
+    @bottom-center { content: none; }
+    @bottom-right { content: none; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 10.5pt;
+    line-height: 1.32;
+    color: #111;
+    margin: 0;
+    padding: 0;
+  }
+  .page-break { page-break-after: always; break-after: page; }
+  .cover-box {
+    border: 3px double #1a1a1a;
+    padding: 18px 24px;
+    min-height: 262mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+  }
+  .inst-head {
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+  }
+  .inst-left { width: 58%; }
+  .inst-left h1 { font-size: 13pt; margin: 0; letter-spacing: 0.2px; }
+  .inst-left p { font-size: 9.5pt; margin: 2px 0 0 0; }
+  .inst-right { width: 40%; border-left: 1.5px solid #1a1a1a; padding-left: 10px; font-size: 8.8pt; color: #5b0f0f; }
+  .dept-title { color: #7a1212; font-size: 13.5pt; font-weight: bold; margin: 14px 0 6px 0; letter-spacing: 0.4px; }
+  .course-title { font-size: 12.5pt; font-weight: bold; margin: 6px 0 2px 0; }
+  .proj-title { color: #8b1111; font-size: 13pt; font-weight: bold; margin: 8px 10px; }
+  .sub-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 20px;
+    margin: 10px auto;
+    width: 82%;
+    color: #b01818;
+    font-weight: bold;
+    font-size: 10.5pt;
+  }
+  .guides p { margin: 2px 0; font-size: 10.2pt; }
+  .cover-foot { color: #7a1212; font-size: 10.5pt; }
+  .cover-foot strong { display: block; font-size: 11.5pt; margin-top: 2px; }
+
+  .cert-box {
+    border: 2px solid #222;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+  .cert-box h2 { text-align: center; font-size: 12.5pt; margin: 2px 0 8px 0; letter-spacing: 0.6px; }
+  .cert-box p { text-align: justify; margin: 0 0 8px 0; font-size: 10pt; }
+  .sig-row { display: flex; justify-content: space-between; text-align: center; font-size: 9pt; margin-top: 14px; }
+  .sig-hod { text-align: right; font-size: 9pt; margin-top: 10px; }
+
+  h2.sec-head {
+    text-align: center;
+    font-size: 12pt;
+    border-bottom: 1.5px solid #6b1d1d;
+    padding-bottom: 3px;
+    margin: 10px 0 7px 0;
+    color: #1a1a1a;
+  }
+  h3 { font-size: 10.8pt; margin: 8px 0 4px 0; color: #2a0c0c; }
+  p { margin: 0 0 6px 0; text-align: justify; }
+  ul, ol { margin: 2px 0 6px 18px; padding: 0; }
+  li { margin-bottom: 2px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 5px 0 8px 0;
+    font-size: 9.3pt;
+  }
+  th, td {
+    border: 1px solid #444;
+    padding: 3.5px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f2ecec; font-weight: bold; }
+  code { font-family: Consolas, monospace; font-size: 8.8pt; background: #f4f4f4; padding: 0 2px; }
+
+  .arch-box {
+    border: 1px solid #555;
+    background: #fafafa;
+    padding: 8px 10px;
+    font-family: Consolas, monospace;
+    font-size: 8.4pt;
+    line-height: 1.28;
+    white-space: pre;
+    margin: 6px 0;
+  }
+  .fig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 6px 0;
+  }
+  .fig-card {
+    border: 1px solid #888;
+    padding: 6px;
+    text-align: center;
+    background: #fff;
+  }
+  .fig-card img { max-width: 100%; max-height: 46mm; object-fit: contain; }
+  .fig-cap { font-size: 8.8pt; font-weight: bold; margin-top: 3px; }
+  .snap-box {
+    border: 1px dashed #777;
+    height: 22mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    font-size: 8.8pt;
+    background: #fcfcfc;
+  }
+  .notice {
+    border-left: 3px solid #9b2c2c;
+    background: #fdf6f6;
+    padding: 4px 8px;
+    font-size: 9.5pt;
+    margin: 5px 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: COVER PAGE -->
+<div class="cover-box page-break">
+  <div>
+    <div class="inst-head">
+      <div class="inst-left">
+        <h1>DAYANANDA SAGAR ACADEMY OF TECHNOLOGY &amp; MANAGEMENT</h1>
+        <p>(Autonomous Institute under VTU)</p>
+      </div>
+      <div class="inst-right">
+        Affiliated to VTU &bull; Approved by AICTE<br>
+        Accredited by NAAC with A+ Grade<br>
+        6 Programs Accredited by NBA (CSE, ISE, ECE, EEE, MECH)
+      </div>
+    </div>
+    <div class="dept-title">DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING</div>
+    <div class="course-title">FUNDAMENTALS OF COMPUTER GRAPHICS</div>
+    <p style="text-align:center; margin:2px 0;">Mini-Project Report On</p>
+    <div class="proj-title">&ldquo;PulseTwin: 3D Cardiac &amp; Avatar Simulation with Webcam Pose, ECG Classification, and RL Response Coaching&rdquo;</div>
+    <p style="text-align:center; font-size:10pt; margin:6px 18px;">
+      A Mini-project report submitted in partial fulfilment of the requirements for the award of the degree of
+      Bachelor of Engineering in Computer Science and Engineering of Visvesvaraya Technological University, Belgaum.
+    </p>
+  </div>
+
+  <div>
+    <p style="text-align:center; font-weight:bold; margin-bottom:4px;">Submitted by:</p>
+    <div class="sub-grid">
+      <div>Student Name 1 (USN)</div>
+      <div>Student Name 2 (USN)</div>
+      <div>Student Name 3 (USN)</div>
+      <div>Student Name 4 (USN)</div>
+    </div>
+    <div class="guides" style="margin-top:10px;">
+      <p><strong>Under the Guidance of:</strong></p>
+      <p>Prof. Manasa Sandeep, Assistant Professor, Dept. of CSE</p>
+      <p>Prof. Jyothis K P, Assistant Professor, Dept. of CSE</p>
+      <p>Prof. Deepthi R, Assistant Professor, Dept. of CSE</p>
+    </div>
+  </div>
+
+  <div class="cover-foot">
+    Department of Computer Science and Engineering (Accredited by NBA, New Delhi)
+    <strong>DAYANANDA SAGAR ACADEMY OF TECHNOLOGY AND MANAGEMENT</strong>
+    Kanakapura Road, Udayapura, Bengaluru &bull; 2025&ndash;26
+  </div>
+</div>
+
+<!-- PAGE 2: CERTIFICATE, ABSTRACT, ACKNOWLEDGEMENT -->
+<div class="page-break">
+  <div class="cert-box">
+    <h2>CERTIFICATE</h2>
+    <p>
+      This is to certify that the Mini-Project on Computer Graphics and Image Processing Laboratory work entitled
+      <strong>&ldquo;PulseTwin&rdquo;</strong> has been successfully carried out by
+      <span style="color:#b01818;">Student Name 1 (USN), Student Name 2 (USN), Student Name 3 (USN), and Student Name 4 (USN)</span>,
+      bonafide students of Dayananda Sagar Academy of Technology and Management, in partial fulfilment of the requirements for the award of
+      degree in Bachelor of Engineering in Computer Science and Engineering of Visvesvaraya Technological University, Belgaum during the academic year 2025&ndash;26.
+      All corrections and suggestions indicated for Internal Assessment have been incorporated.
+    </p>
+    <div class="sig-row">
+      <div><strong>Guide 1</strong><br>Prof. Manasa Sandeep<br>Asst. Prof., Dept. of CSE</div>
+      <div><strong>Guide 2</strong><br>Prof. Jyothis K P<br>Asst. Prof., Dept. of CSE</div>
+      <div><strong>Guide 3</strong><br>Prof. Deepthi R<br>Asst. Prof., Dept. of CSE</div>
+    </div>
+    <div class="sig-hod">
+      <strong>Dr. C Nandini</strong><br>
+      (Vice Principal, Prof. &amp; HOD, Dept. of CSE)<br>
+      Signature with Date
+    </div>
+  </div>
+
+  <h2 class="sec-head">ABSTRACT</h2>
+  <p>
+    <strong>PulseTwin</strong> is an educational Computer Graphics and Machine Learning simulation built on Windows using C++17, OpenGL/FreeGLUT, and Python 3.12.
+    A standard webcam (with no external sensors or saved images) drives a 3-second MediaPipe Pose scan to scale a proportional 3D sphere-and-cylinder human avatar
+    around a translucent chest cavity containing an animated four-chamber heart, great vessels, and oxygenated/deoxygenated blood particles.
+    An opt-in adult waist-to-height screen estimates waist circumference via Ramanujan&rsquo;s ellipse formula with explicit uncertainty intervals.
+    During simulated cardiac arrest, the avatar lies supine with rescuer gloves on the lower sternum, a side-view CPR coach tracks wrist compression rate (100&ndash;120/min on a pillow or manikin only),
+    a Random Forest trained on PhysioNet (<code>mitdb</code>, <code>vfdb</code>, <code>cudb</code>) replays unseen ECG records alongside a rule-based asystole detector,
+    and tabular Q-learning recommends arrest responses. Always labelled: <em>&ldquo;Educational simulation, not a medical device.&rdquo;</em>
+  </p>
+
+  <h2 class="sec-head">ACKNOWLEDGEMENT</h2>
+  <p>
+    We express our sincere gratitude to <strong>Dr. M. Ravishankar</strong>, Principal, DSATM, Bengaluru, and <strong>Dr. C Nandini</strong>, Vice Principal, Professor &amp; HOD, Dept. of CSE, for their support and facilities.
+    We are deeply thankful to our guides <strong>Prof. Manasa Sandeep</strong>, <strong>Prof. Jyothis K P</strong>, and <strong>Prof. Deepthi R</strong>, Assistant Professors, Dept. of CSE, for their constant guidance, as well as the technical staff, our parents, and friends.
+  </p>
+
+  <h2 class="sec-head">TABLE OF CONTENTS</h2>
+  <table>
+    <tr><th style="width:12%;">Chapter</th><th>Title</th><th style="width:12%;">Page</th></tr>
+    <tr><td>1</td><td>Introduction (OpenGL &amp; PulseTwin Overview)</td><td>3</td></tr>
+    <tr><td>2</td><td>Requirement Specification (Hardware &amp; Software)</td><td>3</td></tr>
+    <tr><td>3</td><td>System Design &amp; Architecture</td><td>4</td></tr>
+    <tr><td>4</td><td>Implementation (OpenGL Built-ins &amp; User Modules)</td><td>5&ndash;6</td></tr>
+    <tr><td>5</td><td>Results, Evaluation Graphs &amp; Snapshots</td><td>6&ndash;7</td></tr>
+    <tr><td>6</td><td>Conclusion, Limitations, References &amp; User Manual</td><td>7</td></tr>
+  </table>
+</div>
+
+<!-- PAGE 3: CHAPTER 1 & CHAPTER 2 -->
+<div class="page-break">
+  <h2 class="sec-head">CHAPTER 1: INTRODUCTION</h2>
+  <h3>1.1 Introduction to OpenGL &amp; Computer Graphics</h3>
+  <p>
+    Computer Graphics synthesizes interactive 2D and 3D visual models using geometric primitives, matrix transformations, lighting, and rasterization.
+    <strong>OpenGL</strong> (Open Graphics Library) provides a hardware-independent 3D rendering API, paired with <strong>GLU</strong> (utility projections/quadrics) and
+    <strong>FreeGLUT</strong> (cross-platform window creation, keyboard/mouse callbacks, and frame timers).
+    In <strong>PulseTwin</strong>, OpenGL renders a real-time 3D anatomical teaching scene driven asynchronously by Python computer vision, ECG classification, and reinforcement learning.
+  </p>
+  <div class="notice">
+    <strong>Mandatory Scope Notice:</strong> PulseTwin always displays <em>&ldquo;Educational simulation, not a medical device&rdquo;</em> on screen, and displays <em>&ldquo;DEMO DATA&rdquo;</em> whenever sample data is active. It never predicts cardiac arrest, estimates cholesterol, or measures CPR compression depth.
+  </div>
+
+  <h3>1.2 Project Objectives</h3>
+  <ul>
+    <li>Render a proportional 3D avatar with a translucent chest, beating four-chamber heart, great vessels, red/blue blood particles, ECG strip, and HUD.</li>
+    <li>Capture 3-second full-body MediaPipe Pose ratios (with typed height in cm) and an adult opt-in front/side waist-to-height screen with uncertainty ranges.</li>
+    <li>Simulate cardiac arrest (Normal, VT, VF quivering, Asystole still) with held-out PhysioNet ECG replay, tabular Q-learning guidance, and pillow/manikin CPR rate coaching.</li>
+  </ul>
+
+  <h2 class="sec-head">CHAPTER 2: REQUIREMENT SPECIFICATION</h2>
+  <h3>2.1 Hardware &amp; Software Requirements</h3>
+  <table>
+    <tr><th style="width:24%;">Category</th><th>Specification</th></tr>
+    <tr><td>Operating System</td><td>Windows 10 / 11 (64-bit)</td></tr>
+    <tr><td>Hardware</td><td>x86_64 CPU, OpenGL-capable GPU, standard RGB Webcam (no IoT, Arduino, or external sensors)</td></tr>
+    <tr><td>C++ Graphics Stack</td><td>C++17 (MinGW-w64 / MSYS2 GCC), OpenGL (<code>opengl32</code>), GLU (<code>glu32</code>), FreeGLUT (<code>freeglut</code>), Code::Blocks (<code>HeartSimulator.cbp</code>)</td></tr>
+    <tr><td>Python ML/Vision Stack</td><td>Python 3.12 with pinned packages: <code>mediapipe==0.10.18</code>, <code>opencv-python==4.10.0.84</code>, <code>numpy==1.26.4</code>, <code>scipy==1.13.1</code>, <code>wfdb==4.1.2</code>, <code>scikit-learn==1.5.2</code>, <code>PyYAML==6.0.2</code>, <code>matplotlib==3.9.2</code>, <code>pytest==9.2.0</code></td></tr>
+    <tr><td>Datasets</td><td>PhysioNet MIT-BIH Arrhythmia (<code>mitdb</code>), Malignant Ventricular Ectopy (<code>vfdb</code>), CU Ventricular Tachyarrhythmia (<code>cudb</code>)</td></tr>
+  </table>
+</div>
+
+<!-- PAGE 4: CHAPTER 3 SYSTEM DESIGN -->
+<div class="page-break">
+  <h2 class="sec-head">CHAPTER 3: SYSTEM DESIGN</h2>
+  <h3>3.1 System Architecture &amp; Inter-Process Communication</h3>
+  <p>
+    PulseTwin decouples real-time 60 fps 3D rendering (C++17) from computer vision, ECG ML, and RL inference (Python 3.12) across an atomic file boundary.
+    Python writes <code>runtime/state.json.tmp</code>, flushes with <code>os.fsync()</code>, and atomically swaps via <code>os.replace()</code> (~20 Hz, with retry on Windows reader contention).
+    The C++ renderer polls <code>runtime/state.json</code> every 50 ms, retaining the last valid state on partial reads and falling back to built-in <code>DEMO DATA</code> if absent.
+  </p>
+  <div class="arch-box">+-----------------------------------------------------------------------+
+|                       PYTHON 3.12 BACKEND (app/main.py)               |
+|  [Webcam (in-memory only)] --> vision/: body_scan, waist_screen, cpr  |
+|  [PhysioNet mitdb/vfdb/cudb] -> ml/: Random Forest + Asystole Rule    |
+|  [rl/config.yaml] ----------> rl/: Tabular Q-Learning (monitor/cpr/shock)
++-------------------------------+---------------------------------------+
+                                |  atomic os.replace (~20 Hz)
+                                v
+                     [ runtime/state.json ]
+                                |  polled every 50 ms (StateFile.cpp)
+                                v
++-----------------------------------------------------------------------+
+|              C++17 / OPENGL / FREEGLUT RENDERER (renderer/)           |
+|  Avatar (spheres/cylinders) + Translucent Chest + 4-Chamber Heart     |
+|  Red/Blue Blood Particles + ECG Strip + HUD + Disclaimer Banner       |
++-------------------------------+---------------------------------------+
+                                |  key commands (S, W, A, C, R, 1-4)
+                                v
+                     [ runtime/command.json ] --> polled by app/main.py</div>
+
+  <h3>3.2 Privacy, Safety &amp; Design Rules</h3>
+  <table>
+    <tr><th style="width:28%;">Module</th><th>Design &amp; Safety Constraint</th></tr>
+    <tr><td>Webcam Privacy</td><td>Frames processed strictly in RAM; <code>imwrite</code>, <code>VideoWriter</code>, and <code>imencode</code> are forbidden and verified via AST test.</td></tr>
+    <tr><td>Height &amp; Waist Screen</td><td>Height is typed in cm (<code>runtime/user_height.txt</code>), never guessed from pixels. Waist screen is adults-only opt-in (exact <code>YES</code>); reports <code>&plusmn;8%</code> scale uncertainty and <code>&ldquo;Uncertain: use a tape&rdquo;</code> when crossing <code>0.4</code>, <code>0.5</code>, or <code>0.6</code>.</td></tr>
+    <tr><td>CPR Coach</td><td>Side view on pillow or manikin only; stops immediately if horizontal full-body landmarks are visible (<code>is_lying_person</code>). Reports rate (100&ndash;120/min) only, never depth.</td></tr>
+    <tr><td>ECG ML &amp; RL</td><td>Split strictly by record ID before windowing; replay opens unseen test records only. RL masks out <code>shock</code> for predicted <code>normal</code> or <code>asystole</code>; resumes CPR after shock.</td></tr>
+  </table>
+</div>
+
+<!-- PAGE 5: CHAPTER 4 IMPLEMENTATION -->
+<div class="page-break">
+  <h2 class="sec-head">CHAPTER 4: IMPLEMENTATION</h2>
+  <h3>4.1 OpenGL / FreeGLUT Built-in Functions Used</h3>
+  <table>
+    <tr><th style="width:32%;">Function</th><th>Role in PulseTwin</th></tr>
+    <tr><td><code>glutInit</code>, <code>glutInitDisplayMode</code>, <code>glutCreateWindow</code></td><td>Initializes GLUT with double buffering, RGBA, depth, stencil, and multisampling; creates the 1280&times;720 window.</td></tr>
+    <tr><td><code>glutDisplayFunc</code>, <code>glutReshapeFunc</code>, <code>glutTimerFunc</code></td><td>Registers the 3D scene draw loop, perspective viewport resize (<code>gluPerspective</code>), and 16 ms (~60 fps) animation timer.</td></tr>
+    <tr><td><code>glutKeyboardFunc</code>, <code>glutSpecialFunc</code>, <code>glutMouseFunc</code></td><td>Handles spec keys (<code>S, W, A, C, R, 1-4, V, H, Esc</code>), arrow-key orbit, mouse drag, and scroll-wheel zoom.</td></tr>
+    <tr><td><code>glMatrixMode</code>, <code>gluLookAt</code>, <code>glPushMatrix</code>/<code>glPopMatrix</code></td><td>Manages projection/modelview stacks, camera orbit/pan, supine <code>-90&deg;</code> arrest rotation, and hierarchical limb/heart transforms.</td></tr>
+    <tr><td><code>glLightfv</code>, <code>glEnable(GL_BLEND)</code>, <code>glClipPlane</code></td><td>Configures 3-point studio lighting, alpha-blended translucent chest (<code>glDepthMask(GL_FALSE)</code>), and cutaway heart cross-sectioning.</td></tr>
+    <tr><td><code>glutSolidSphere</code>, <code>gluCylinder</code>, <code>glutBitmapCharacter</code></td><td>Builds avatar joints/limbs, Catmull-Rom blood particles, and 2D ortho HUD/ECG strip text overlays.</td></tr>
+  </table>
+
+  <h3>4.2 User-Defined Modules &amp; Functions</h3>
+  <ul>
+    <li><strong><code>renderer/Avatar.cpp</code> &amp; <code>HeartGeometry.cpp</code> &amp; <code>BloodFlow.cpp</code>:</strong> <code>drawAvatar()</code> scales shoulder, hip, torso, arm, and leg segments from <code>state.json</code>, embeds <code>drawHeart()</code> and <code>drawBloodParticles()</code> inside the translucent chest, rotates <code>-90&deg;</code> on X during arrest, and animates blue rescuer gloves on the lower sternum. <code>computePulseScale()</code> drives normal pumping, rapid VT (180 bpm), VF quivering, and still asystole.</li>
+    <li><strong><code>renderer/EcgStrip.cpp</code>, <code>PulseHud.cpp</code>, <code>StateFile.cpp</code>:</strong> Draws the 200-sample scrolling ECG strip, HUD provenance tags, mandatory disclaimer banner, and polls <code>runtime/state.json</code> every 50 ms.</li>
+    <li><strong><code>vision/body_scan.py</code> &amp; <code>proportions.py</code>:</strong> <code>run_body_scan()</code> averages 3 seconds of valid MediaPipe Pose frames (rejecting low-visibility or clipped frames) and persists typed height in <code>runtime/user_height.txt</code>.</li>
+    <li><strong><code>vision/waist_screen.py</code> &amp; <code>waist_math.py</code>:</strong> Extracts contiguous torso width at 62% shoulder-to-hip level from front and side segmentation masks, computes Ramanujan&rsquo;s ellipse circumference, and classifies WHtR into <code>&lt;0.4</code> (outside bands), <code>0.4&ndash;0.49</code> (healthy), <code>0.5&ndash;0.59</code> (increased), and <code>0.6+</code> (high).</li>
+    <li><strong><code>vision/cpr_coach.py</code>:</strong> <code>CprRateTracker</code> detects downward wrist oscillation peaks to compute compressions/min (<code>faster</code> &lt; 100, <code>good</code> 100&ndash;120, <code>slower</code> &gt; 120), guarded by <code>is_lying_person()</code>.</li>
+    <li><strong><code>ml/train_ecg.py</code>, <code>features.py</code>, <code>asystole.py</code>, <code>replay.py</code>:</strong> Resamples PhysioNet records to 250 Hz, applies 0.5&ndash;40 Hz bandpass, extracts 19 gain-invariant spectral/morphological/periodicity features on 4-sec windows, trains a 200-tree balanced Random Forest, and replays held-out test records only.</li>
+    <li><strong><code>rl/env.py</code>, <code>q_learning.py</code>, <code>evaluate.py</code>:</strong> Discrete 64-state tabular Q-learning over <code>(predicted_rhythm, confidence_bit, time_bin, cpr_active)</code> and actions <code>(monitor, cpr, shock)</code> using illustrative probabilities in <code>rl/config.yaml</code>.</li>
+  </ul>
+</div>
+
+<!-- PAGE 6: CHAPTER 5 RESULTS & SNAPSHOTS -->
+<div class="page-break">
+  <h2 class="sec-head">CHAPTER 5: RESULTS &amp; SNAPSHOTS</h2>
+  <h3>5.1 ECG Classification &amp; RL Policy Evaluation Graphs</h3>
+  <div class="fig-grid">
+    <div class="fig-card">
+      <img src="results/ecg_confusion.png" alt="ECG Confusion Matrix">
+      <div class="fig-cap">Fig. 5.1: Held-out PhysioNet Confusion Matrix (25 unseen test records, 5,130 windows)</div>
+    </div>
+    <div class="fig-card">
+      <img src="results/rl_comparison.png" alt="RL Paired Comparison">
+      <div class="fig-cap">Fig. 5.2: Paired RL Comparison (1,000 episodes &times; 5 seeds; illustrative config.yaml)</div>
+    </div>
+  </div>
+
+  <table>
+    <tr><th>ECG Class (Test Support)</th><th>Precision</th><th>Recall</th><th>F1-Score</th><th>RL Policy (1,000 eps &times; 5 seeds)</th><th>Survival %</th><th>Mean Return</th><th>Wrong Shocks / 1000</th></tr>
+    <tr><td>Normal (4,590)</td><td>0.973</td><td>0.982</td><td>0.977</td><td>Fixed Rules</td><td>82.30%</td><td>-1.47</td><td>2331.0</td></tr>
+    <tr><td>VT (238)</td><td>0.301</td><td>0.298</td><td>0.300</td><td>RL (no confidence)</td><td>59.44 &plusmn; 22.13%</td><td>+0.75 &plusmn; 0.26</td><td>258.4 &plusmn; 261.9</td></tr>
+    <tr><td>VF (302)</td><td>0.515</td><td>0.444</td><td>0.477</td><td><strong>RL (with confidence)</strong></td><td><strong>72.00 &plusmn; 9.43%</strong></td><td><strong>+0.85 &plusmn; 0.11</strong></td><td><strong>164.2 &plusmn; 96.4</strong></td></tr>
+  </table>
+  <p style="font-size:9.3pt;">
+    <strong>Summary:</strong> Overall held-out ECG accuracy is <strong>91.50%</strong> (macro-F1 <code>0.585</code>; Asystole is rule-based, <code>VFL</code> dropped).
+    In the virtual-patient RL test, incorporating prediction confidence raises mean return to <code>+0.85</code> and cuts wrong shocks by ~93% compared to fixed rules.
+    All 30 automated unit and integration tests in <code>tests/</code> pass (<code>30 passed</code>).
+  </p>
+
+  <h3>5.2 Application Snapshots</h3>
+  <div class="fig-grid">
+    <div class="fig-card">
+      <div class="snap-box">[Insert Screenshot: Standing Avatar + Translucent Chest + 4-Chamber Heart]</div>
+      <div class="fig-cap">Fig. 5.3: Standing 3D Avatar &amp; Embedded Heart</div>
+    </div>
+    <div class="fig-card">
+      <div class="snap-box">[Insert Screenshot: Supine Arrest Pose + Blue CPR Gloves + ECG Strip]</div>
+      <div class="fig-cap">Fig. 5.4: Arrest Pose, CPR Coach &amp; ECG Strip</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 7: CHAPTER 6 CONCLUSION, LIMITATIONS, REFERENCES, USER MANUAL -->
+<div>
+  <h2 class="sec-head">CHAPTER 6: CONCLUSION, LIMITATIONS &amp; FUTURE WORK</h2>
+  <p>
+    PulseTwin successfully integrates C++17/OpenGL 3D anatomical rendering with webcam pose estimation, PhysioNet ECG classification, and tabular Q-learning over an atomic JSON bridge.
+    <strong>Limitations:</strong> Monocular webcams lack depth (causing <code>&plusmn;8%</code> scale uncertainty and rate-only CPR coaching); cross-database lead differences and &gt;15:1 class imbalance limit held-out VT/VF F1; and RL probabilities are illustrative classroom values.
+    <strong>Future Enhancement:</strong> Multi-lead ECG support, calibrated stereo depth for CPR displacement feedback, and GPU shader-based myocardial rendering.
+  </p>
+
+  <h2 class="sec-head">REFERENCES</h2>
+  <ol style="font-size:9.4pt;">
+    <li>Donald Hearn &amp; Pauline Baker, <em>Computer Graphics with OpenGL</em>, 3rd Ed., Pearson.</li>
+    <li>Edward Angel, <em>Interactive Computer Graphics: A Top-Down Approach with OpenGL</em>, 5th Ed.</li>
+    <li>PhysioNet Databases: <code>mitdb</code>, <code>vfdb</code>, and <code>cudb</code> via WFDB (<code>wfdb 4.1.2</code>).</li>
+    <li>Google MediaPipe Pose (<code>mediapipe 0.10.18</code>) &amp; Richard Sutton &amp; Andrew Barto, <em>Reinforcement Learning: An Introduction</em>.</li>
+  </ol>
+
+  <h2 class="sec-head">APPENDIX: USER MANUAL &amp; KEYBOARD CONTROLS</h2>
+  <table>
+    <tr><th style="width:16%;">Key / Cmd</th><th>Action</th><th style="width:18%;">Key / Cmd</th><th>Action</th></tr>
+    <tr><td><code>run.bat</code></td><td>Launch live PulseTwin (<code>--demo</code> for offline)</td><td><code>1</code> &ndash; <code>4</code></td><td>Select rhythm: Normal, VT, VF, Asystole</td></tr>
+    <tr><td><code>S</code></td><td>3-second MediaPipe Pose body scan</td><td><code>V</code> / <code>H</code></td><td>Toggle cutaway in chest / full Heart Study</td></tr>
+    <tr><td><code>W</code></td><td>Adult opt-in (<code>YES</code>) waist-to-height screen</td><td><code>R</code> / <code>Esc</code></td><td>Reset to standing baseline / Quit</td></tr>
+    <tr><td><code>A</code> / <code>C</code></td><td>Cardiac arrest simulation / CPR rate coach</td><td>Arrows / Wheel</td><td>Orbit camera / Zoom (<code>[</code> <code>]</code>)</td></tr>
+  </table>
+</div>
+
+</body>
+</html>

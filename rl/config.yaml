@@ -1,0 +1,39 @@
+# Illustrative numbers for a classroom virtual patient.
+# These are not clinical survival rates and must not be quoted as such.
+illustrative: true
+note: "Invented for the simulation. Not a medical prediction."
+
+# Chance that a shock restores a pulse this step, if the TRUE rhythm is shockable.
+shock_success:
+  vt: 0.55
+  vf: 0.45
+  asystole: 0.0
+  normal: 0.0
+
+base_survival: 0.50
+decay_per_step: 0.035          # delay lowers the chance of surviving the episode
+cpr_decay_scale: 0.40          # CPR slows that decay; it does not guarantee survival
+wrong_shock_extra_decay: 0.10
+reward_survive: 1.0
+reward_wrong_shock: -1.0
+reward_per_step: -0.02
+reward_cpr_pulseless: 0.04     # small shaping so CPR is visible in a short episode
+step_seconds: 15
+episode_steps: 40
+# True rhythm at the start of an arrest episode. Normal is not an arrest rhythm.
+# Simulated VT is pulseless, so it is shockable, same as VF.
+true_rhythm_probs:
+  vt: 0.40
+  vf: 0.40
+  asystole: 0.20
+observation_accuracy_high: 0.85
+observation_accuracy_low: 0.55
+high_confidence_probability: 0.5
+n_episodes: 1000
+seeds: [1, 2, 3, 4, 5]
+episode_master_seed: 12345
+alpha: 0.12
+gamma: 0.95
+epsilon_start: 1.0
+epsilon_end: 0.05
+train_episodes: 2500

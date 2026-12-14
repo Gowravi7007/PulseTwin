@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="6" />
+	<Project>
+		<Option title="PulseTwin" />
+		<Option pch_mode="2" />
+		<Option compiler="gcc" />
+		<Build>
+			<Target title="Debug">
+				<Option output="bin/Debug/PulseTwin" prefix_auto="1" extension_auto="1" />
+				<Option object_output="obj/Debug/" />
+				<Option type="1" />
+				<Option compiler="gcc" />
+				<Compiler>
+					<Add option="-std=c++17" />
+					<Add option="-g" />
+					<Add option="-Wall" />
+					<Add option="-Wextra" />
+				</Compiler>
+				<Linker>
+					<Add option="-lfreeglut" />
+					<Add option="-lglu32" />
+					<Add option="-lopengl32" />
+					<Add option="-lws2_32" />
+				</Linker>
+			</Target>
+			<Target title="Release">
+				<Option output="bin/Release/PulseTwin" prefix_auto="1" extension_auto="1" />
+				<Option object_output="obj/Release/" />
+				<Option type="1" />
+				<Option compiler="gcc" />
+				<Compiler>
+					<Add option="-std=c++17" />
+					<Add option="-O2" />
+				</Compiler>
+				<Linker>
+					<Add option="-s" />
+					<Add option="-lfreeglut" />
+					<Add option="-lglu32" />
+					<Add option="-lopengl32" />
+					<Add option="-lws2_32" />
+				</Linker>
+			</Target>
+		</Build>
+		<Compiler>
+			<Add option="-std=c++17" />
+			<Add option="-Wall" />
+		</Compiler>
+		<Unit filename="renderer/BloodFlow.cpp" />
+		<Unit filename="renderer/BloodFlow.h" />
+		<Unit filename="renderer/CameraLighting.cpp" />
+		<Unit filename="renderer/CameraLighting.h" />
+		<Unit filename="renderer/CoraProtocol.cpp" />
+		<Unit filename="renderer/CoraProtocol.h" />
+		<Unit filename="renderer/EcgStrip.cpp" />
+		<Unit filename="renderer/EcgStrip.h" />
+		<Unit filename="renderer/HeartGeometry.cpp" />
+		<Unit filename="renderer/HeartGeometry.h" />
+		<Unit filename="renderer/PulseApp.cpp" />
+		<Unit filename="renderer/PulseApp.h" />
+		<Unit filename="renderer/PulseHud.cpp" />
+		<Unit filename="renderer/PulseHud.h" />
+		<Unit filename="renderer/StateFile.cpp" />
+		<Unit filename="renderer/StateFile.h" />
+		<Unit filename="renderer/main.cpp" />
+		<Extensions />
+	</Project>
+</CodeBlocks_project_file>
